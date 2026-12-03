@@ -3,8 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://foodscope-linacres-projects.vercel.app"><img src="https://img.shields.io/badge/Live%20Web%20App-foodscope--linacres--projects.vercel.app-10b981?style=for-the-badge" alt="Live FoodScope Web App on Vercel" /></a>
+  <a href="https://github.com/DLinacre/FoodScope/releases/latest"><img src="https://img.shields.io/github/v/release/DLinacre/FoodScope?label=Android%20APK&style=for-the-badge&color=059669" alt="Latest Android Release" /></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/DLinacre/FoodScope/actions/workflows/ci.yml"><img src="https://github.com/DLinacre/FoodScope/actions/workflows/ci.yml/badge.svg?branch=main" alt="FoodScope CI" /></a>
-  <a href="https://github.com/DLinacre/FoodScope/releases/latest"><img src="https://img.shields.io/github/v/release/DLinacre/FoodScope?label=release" alt="Latest Release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-10b981" alt="MIT Licence" /></a>
   <a href="https://foodscope-linacres-projects.vercel.app"><img src="https://img.shields.io/badge/web-Next.js%2016%20PWA-0f172a" alt="Next.js PWA" /></a>
   <a href="docs/ANDROID_BUILD.md"><img src="https://img.shields.io/badge/android-site.lin4cre.foodscope-059669" alt="Native Android" /></a>
@@ -12,9 +16,11 @@
 
 # LIN4CRE FoodScope
 
+> **Launch the live FoodScope Web App & PWA:** [**https://foodscope-linacres-projects.vercel.app**](https://foodscope-linacres-projects.vercel.app)
+
 **Free, privacy-first, open-source food scanner, ingredient intelligence, and evidence-based scoring platform for Web (PWA) and Native Android (`site.lin4cre.foodscope`).**
 
-- **Web App & PWA**: [`https://foodscope-linacres-projects.vercel.app`](https://foodscope-linacres-projects.vercel.app) *(see [Vercel Deployment Guide](docs/VERCEL_DEPLOYMENT.md))*
+- **Live Web App & PWA (Vercel)**: [`https://foodscope-linacres-projects.vercel.app`](https://foodscope-linacres-projects.vercel.app) *(see [Vercel Deployment Guide](docs/VERCEL_DEPLOYMENT.md))*
 - **Android APK & Releases**: [GitHub Releases (`DLinacre/FoodScope`)](https://github.com/DLinacre/FoodScope/releases/latest)
 - **Release Notes**: [`CHANGELOG.md`](CHANGELOG.md)
 
