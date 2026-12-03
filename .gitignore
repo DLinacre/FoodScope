@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js / Web build
+.next/
+out/
+build/
+dist/
+coverage/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment & Secrets (never commit credentials or keystores)
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+local.properties
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/*/build/
+android/.idea/
+android/*.iml
+android/captures/
+android/.cxx/
+android/app/release/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Playwright / Test reports
+playwright-report/
+test-results/

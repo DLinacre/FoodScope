@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" fill="none" role="img" aria-label="LIN4CRE FoodScope Banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070C0A"/>
+      <stop offset="60%" stop-color="#0E1914"/>
+      <stop offset="100%" stop-color="#0B1310"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 180) rotate(90) scale(220 260)">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#glow)"/>
+  <rect x="1.5" y="1.5" width="1197" height="357" rx="18.5" stroke="#1E3128" stroke-width="3"/>
+  <g transform="translate(86, 104)">
+    <rect width="152" height="152" rx="34" fill="#0B120F" stroke="#253E32" stroke-width="3"/>
+    <path d="M33 52V40C33 36.134 36.134 33 40 33H52" stroke="#34D399" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M100 33H112C115.866 33 119 36.134 119 40V52" stroke="#34D399" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M33 100V112C33 115.866 36.134 119 40 119H52" stroke="#34D399" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M100 119H112C115.866 119 119 115.866 119 112V100" stroke="#34D399" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="76" cy="76" r="29" stroke="#A7F3D0" stroke-opacity="0.3" stroke-width="3.5"/>
+    <path d="M76 52C91 56 99 67 96.5 82C94.3 94.5 83 101 70 98.5C58.6 96.3 52 85.4 54.4 73C56.8 61 65.8 54.6 76 52Z" fill="#10B981" fill-opacity="0.24" stroke="#34D399" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M65 89C71.5 79.5 78.5 72 87.5 65" stroke="#ECFDF5" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+  <text x="278" y="142" fill="#34D399" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="20" font-weight="700" letter-spacing="4">LIN4CRE</text>
+  <text x="278" y="204" fill="#ECFAF3" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="64" font-weight="800">FoodScope</text>
+  <text x="278" y="248" fill="#9CB2A6" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="23" font-weight="400">Evidence-based barcode scanner, ingredient intelligence &amp; transparent nutrition scoring.</text>
+  <g transform="translate(278, 276)">
+    <rect width="168" height="34" rx="17" fill="#13261E" stroke="#264D3C"/>
+    <text x="84" y="22" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Open Food Facts v3</text>
+    <rect x="182" width="176" height="34" rx="17" fill="#13261E" stroke="#264D3C"/>
+    <text x="270" y="22" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="14" font-weight="600">UK FSA &amp; EFSA Data</text>
+    <rect x="372" width="166" height="34" rx="17" fill="#13261E" stroke="#264D3C"/>
+    <text x="455" y="22" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Android + Next.js</text>
+    <rect x="552" width="172" height="34" rx="17" fill="#13261E" stroke="#264D3C"/>
+    <text x="638" y="22" text-anchor="middle" fill="#6EE7B7" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Free · Local-First</text>
+  </g>
+</svg>

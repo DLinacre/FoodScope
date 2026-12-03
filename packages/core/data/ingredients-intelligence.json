@@ -1,0 +1,347 @@
+{
+  "version": "1.0.0",
+  "lastReviewed": "2026-12-03",
+  "ingredients": [
+    {
+      "slug": "sunflower-oil",
+      "name": "Sunflower oil",
+      "scientificName": "Helianthus annuus seed oil",
+      "commonAliases": ["High-oleic sunflower oil", "Refined sunflower oil"],
+      "eNumber": null,
+      "group": "Seed and vegetable oils",
+      "isSeedOil": true,
+      "function": "Liquid vegetable cooking oil and fat source providing texture, heat transfer in frying, and mouthfeel.",
+      "typicalApplications": ["Crisps", "Hummus", "Mayonnaise", "Baked snacks", "Ready meals"],
+      "regulatoryStatus": "Unrestricted food ingredient (permitted food oil in GB, NI, EU, US)",
+      "jurisdiction": "United Kingdom / European Union / International",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "Oil pressed or extracted from sunflower seeds. High in unsaturated fats (linoleic omega-6 in standard varieties, or oleic monounsaturated fat in high-oleic varieties) and Vitamin E. Repeated industrial high-temperature frying degrades polyunsaturated oils, while normal culinary use within balanced diets shows neutral to favourable cardiovascular lipid effects in randomised trials when replacing saturated fat.",
+      "preferenceNote": "Personal preference filter available: some users choose to minimise refined seed oils, which FoodScope keeps separate from objective regulatory or toxicological risk.",
+      "references": [
+        { "title": "UK Eatwell Guide — Fats and oils", "url": "https://www.gov.uk/government/publications/the-eatwell-guide" },
+        { "title": "EFSA Dietary Reference Values for fats", "url": "https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "rapeseed-oil",
+      "name": "Rapeseed oil",
+      "scientificName": "Brassica napus low-erucic-acid seed oil",
+      "commonAliases": ["Canola oil", "Colza oil", "Vegetable oil (UK retail)"],
+      "eNumber": null,
+      "group": "Seed and vegetable oils",
+      "isSeedOil": true,
+      "function": "Neutral-flavoured culinary and food-manufacturing oil low in saturated fat (~7%) and containing monounsaturated oleic acid plus alpha-linolenic acid (ALA omega-3).",
+      "typicalApplications": ["UK bottled 'vegetable oil'", "Dressings", "Spreads", "Oven chips", "Pastry"],
+      "regulatoryStatus": "Food-grade low-erucic rapeseed oil strictly regulated under EU/UK erucic acid limits",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "In the UK, bottles labelled simply 'vegetable oil' are typically refined rapeseed oil. Modern culinary cultivars are bred to have very low erucic acid and contain both monounsaturated fats and plant omega-3 (ALA). Cold-pressed varieties retain natural polyphenols, while refined varieties tolerate higher cooking temperatures.",
+      "preferenceNote": "Tracked under user seed-oil preference filters separately from health/risk scoring.",
+      "references": [
+        { "title": "EFSA Scientific Opinion on Erucic Acid in Food", "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "soybean-oil",
+      "name": "Soybean oil",
+      "scientificName": "Glycine max seed oil",
+      "commonAliases": ["Soya oil", "Soy oil"],
+      "eNumber": null,
+      "group": "Seed and vegetable oils",
+      "isSeedOil": true,
+      "function": "Widely used commercial vegetable oil for frying, salad dressings, mayonnaise, and margarine.",
+      "typicalApplications": ["Mayonnaise", "Dressings", "Fried snacks", "Bakery shortenings"],
+      "regulatoryStatus": "Food ingredient; UK/EU allergen rules exempt fully refined soybean oil from soya allergen labelling, though cold-pressed/unrefined soya oil requires declaration.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "Oil extracted from soybeans, rich in polyunsaturated linoleic acid and Vitamin K. Fully refined soybean oil removes almost all allergenic soy proteins, whereas unrefined soya oil can still trigger soya allergy.",
+      "preferenceNote": "Tracked under seed-oil and soya preference filters.",
+      "references": [
+        { "title": "UK Allergen Labelling Guidance", "url": "https://www.gov.uk/understanding-food-labelling/allergen-labelling" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "corn-oil",
+      "name": "Corn oil",
+      "scientificName": "Zea mays germ oil",
+      "commonAliases": ["Maize oil"],
+      "eNumber": null,
+      "group": "Seed and vegetable oils",
+      "isSeedOil": true,
+      "function": "High-smoke-point oil extracted from maize germ used for frying and margarine production.",
+      "typicalApplications": ["Fried snacks", "Tortilla chips", "Spreads"],
+      "regulatoryStatus": "Unrestricted food ingredient in GB and EU",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "Refined oil pressed from the germ of maize kernels, high in polyunsaturated omega-6 linoleic acid and phytosterols.",
+      "preferenceNote": "Tracked under user seed-oil preference filters.",
+      "references": [
+        { "title": "UK Eatwell Guide", "url": "https://www.gov.uk/government/publications/the-eatwell-guide" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "palm-oil",
+      "name": "Palm oil",
+      "scientificName": "Elaeis guineensis fruit mesocarp oil",
+      "commonAliases": ["Palm fat", "Palm olein", "Palm kernel oil", "Sustainable palm oil"],
+      "eNumber": null,
+      "group": "Tropical vegetable fats",
+      "isSeedOil": false,
+      "function": "Semi-solid tropical oil high in palmitic saturated fat (~50%), providing spreadability, crispness, and shelf stability without hydrogenation.",
+      "typicalApplications": ["Chocolate spreads", "Biscuits", "Pastry", "Peanut butter (stabilised)", "Margarine"],
+      "regulatoryStatus": "Permitted food ingredient; UK/EU rules require specific naming ('palm oil') rather than generic 'vegetable oil', plus statutory limits on 3-MCPD and glycidyl esters formed during high-temperature refining.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "Extracted from oil palm fruit pulp (or kernel). Rich in saturated palmitic acid, which increases LDL cholesterol more than unsaturated oils, and subject to environmental deforestation debate unless certified sustainable. Also closely regulated for refining process contaminants (3-MCPD / glycidyl esters).",
+      "preferenceNote": "Available as an optional personal exclusion filter (palm-oil-free preference).",
+      "references": [
+        { "title": "EFSA Risk Assessment on 3-MCPD and Glycidyl Esters in Refined Oils", "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "glucose-fructose-syrup",
+      "name": "Glucose-fructose syrup",
+      "scientificName": "Isoglucose / High-fructose corn syrup",
+      "commonAliases": ["Isoglucose", "High-fructose corn syrup", "HFCS", "Fructose-glucose syrup"],
+      "eNumber": null,
+      "group": "Refined sweeteners and syrups",
+      "isSeedOil": false,
+      "function": "Liquid industrial sweetener derived from enzymatically hydrolysed starch (maize or wheat), preventing sugar crystallisation and retaining moisture.",
+      "typicalApplications": ["Soft drinks", "Flavoured yogurts", "Biscuits", "BBQ sauces", "Breakfast bars"],
+      "regulatoryStatus": "Permitted food ingredient; counts toward total sugars on nutrition labels and is a marker of NOVA Group 4 ultra-processed formulation.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "An industrial liquid syrup made by breaking down corn or wheat starch into glucose and converting part of it into fructose. Nutritionally equivalent to free sugars; high free-sugar intake increases risk of weight gain, dental caries, and metabolic strain.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "SACN Carbohydrates and Health Report (Free Sugars)", "url": "https://www.gov.uk/government/publications/sacn-carbohydrates-and-health-report" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "maltodextrin",
+      "name": "Maltodextrin",
+      "scientificName": "Hydrolysed starch polysaccharide (DE < 20)",
+      "commonAliases": ["Corn maltodextrin", "Wheat maltodextrin"],
+      "eNumber": null,
+      "group": "Refined ingredients and bulking carbohydrates",
+      "isSeedOil": false,
+      "function": "Easily digestible starch-derived powder used as a carrier for flavourings, bulking agent, fat replacer, and texture enhancer.",
+      "typicalApplications": ["Crisp seasonings", "Instant soups", "Sports nutrition", "Low-fat dressings", "Table-top sweeteners"],
+      "regulatoryStatus": "Permitted food ingredient; marker of NOVA Group 4 ultra-processed foods.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "moderate_scientific",
+      "plainEnglish": "White powder produced by enzymatically breaking down starch (usually corn, potato, or wheat). Although not sweet and not always counted as 'sugar' on labels, it is rapidly digested to glucose and has a high glycaemic index.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "Open Food Facts NOVA Markers", "url": "https://world.openfoodfacts.org/nova" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "modified-starch",
+      "name": "Modified starch",
+      "scientificName": "Physically, enzymatically, or chemically modified food starch",
+      "commonAliases": ["Modified maize starch", "Modified corn starch", "Modified tapioca starch"],
+      "eNumber": "E1404–E1452 (when chemically modified)",
+      "group": "Modified starches",
+      "isSeedOil": false,
+      "function": "Stabilises thickness during industrial heating, freezing, or acidic processing where ordinary flour or cornflour would thin out or separate.",
+      "typicalApplications": ["Jarred cooking sauces", "Custards", "Ready meals", "Low-fat yogurts"],
+      "regulatoryStatus": "Chemically modified starches are regulated additives (E1404–E1452); physically/enzymatically modified starches are declared as modified starch.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "established_regulatory",
+      "plainEnglish": "Starch altered to survive factory processing without turning watery. Safety evaluations by EFSA found no toxicological concern, though its presence typically indicates an industrially formulated (NOVA Group 4) sauce or dessert.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "EFSA Re-evaluation of Modified Starches (2017)", "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "sodium-nitrite",
+      "name": "Sodium nitrite (E250)",
+      "scientificName": "Sodium nitrite (NaNO2)",
+      "commonAliases": ["E250", "Curing salt", "Prague powder"],
+      "eNumber": "E250",
+      "group": "Preservatives",
+      "isSeedOil": false,
+      "function": "Inhibits Clostridium botulinum toxin formation in cured meats while imparting characteristic pink cured colour and flavour.",
+      "typicalApplications": ["Bacon", "Ham", "Pepperoni", "Salami", "Hot dogs"],
+      "regulatoryStatus": "Authorised in GB and EU/NI with strict maximum category limits; EU lowered maximum levels under Regulation (EU) 2023/2108.",
+      "jurisdiction": "Great Britain / Northern Ireland / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "Essential in traditional meat curing to stop lethal botulism bacteria, but reacts with amines during digestion or high-heat cooking to form N-nitrosamines. Public health guidance (WCRF, NHS, EFSA) advises limiting processed cured meats.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "EFSA Re-evaluation of Sodium Nitrite (E250)", "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "aspartame",
+      "name": "Aspartame (E951)",
+      "scientificName": "L-aspartyl-L-phenylalanine methyl ester",
+      "commonAliases": ["E951", "NutraSweet"],
+      "eNumber": "E951",
+      "group": "Sweeteners",
+      "isSeedOil": false,
+      "function": "Low-calorie intense sweetener (~200x sweeter than sugar) used in sugar-free drinks and confectionery.",
+      "typicalApplications": ["Diet colas", "No-added-sugar squashes", "Chewing gum", "Desserts"],
+      "regulatoryStatus": "Authorised in GB and EU/NI; mandatory 'Contains a source of phenylalanine' label required.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "Digested into phenylalanine, aspartic acid, and a small amount of methanol. Classified by IARC in 2023 as Group 2B (limited evidence of carcinogenicity) while JECFA maintained the 40 mg/kg bw/day safe intake threshold. Must be strictly avoided by people with phenylketonuria (PKU).",
+      "preferenceNote": "Tracked under user artificial-sweetener preference filter.",
+      "references": [
+        { "title": "EFSA & JECFA Aspartame Evaluations", "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "soya-lecithin",
+      "name": "Soya lecithin (E322)",
+      "scientificName": "Phosphatidylcholine-rich soybean phospholipid extract",
+      "commonAliases": ["Soy lecithin", "E322", "Emulsifier (soya lecithin)"],
+      "eNumber": "E322",
+      "group": "Emulsifiers",
+      "isSeedOil": false,
+      "function": "Natural phospholipid emulsifier allowing cocoa butter and sugar/milk particles to blend smoothly with less fat.",
+      "typicalApplications": ["Chocolate", "Biscuits", "Spreads", "Instant drinks"],
+      "regulatoryStatus": "Authorised quantum satis; must be emphasised as Soya allergen under UK/EU law.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "established_regulatory",
+      "plainEnglish": "A plant fat emulsifier extracted from soybeans. Safe at food levels for the general population, though people with soya allergy must verify tolerance or allergen labelling.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "UK Allergen Labelling — Soya", "url": "https://www.gov.uk/understanding-food-labelling/allergen-labelling" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "xanthan-gum",
+      "name": "Xanthan gum (E415)",
+      "scientificName": "Extracellular heteropolysaccharide produced by Xanthomonas campestris",
+      "commonAliases": ["E415", "Xanthan"],
+      "eNumber": "E415",
+      "group": "Thickeners and stabilising agents",
+      "isSeedOil": false,
+      "function": "Prevents separation of herbs/oils in dressings and gives structure to gluten-free doughs.",
+      "typicalApplications": ["Salad dressings", "Gluten-free bread", "Sauces", "Plant milks"],
+      "regulatoryStatus": "Authorised across GB and EU/NI.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "established_regulatory",
+      "plainEnglish": "A fermented soluble fibre that thickens liquids at very low concentrations (~0.1–0.5%). Passes largely undigested to the colon; very high intakes may cause mild bloating in sensitive individuals.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "UK FSA Register — E415", "url": "https://data.food.gov.uk/regulated-products/id/food-additives/authorisation/e-415" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "citric-acid",
+      "name": "Citric acid (E330)",
+      "scientificName": "2-hydroxypropane-1,2,3-tricarboxylic acid",
+      "commonAliases": ["E330"],
+      "eNumber": "E330",
+      "group": "Acidity regulators and antioxidants",
+      "isSeedOil": false,
+      "function": "Adds sharp citrus tanginess, lowers pH to inhibit bacteria, and prevents fruit browning.",
+      "typicalApplications": ["Tinned tomatoes", "Jams", "Soft drinks", "Sweets", "Hummus"],
+      "regulatoryStatus": "Authorised quantum satis in GB and EU/NI.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "established_regulatory",
+      "plainEnglish": "The same organic acid found naturally in lemons and limes, produced commercially by fermenting plant sugars. Safe as an ingredient, though acidic drinks contribute to tooth enamel wear if sipped frequently.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "UK FSA Register — E330", "url": "https://data.food.gov.uk/regulated-products/id/food-additives/authorisation/e-330" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "monosodium-glutamate",
+      "name": "Monosodium glutamate (E621)",
+      "scientificName": "Sodium hydrogen L-glutamate",
+      "commonAliases": ["MSG", "E621", "Flavour enhancer E621"],
+      "eNumber": "E621",
+      "group": "Flavour enhancers",
+      "isSeedOil": false,
+      "function": "Boosts savoury umami taste while using roughly one-third the sodium of regular table salt.",
+      "typicalApplications": ["Instant noodles", "Crisps", "Stock cubes", "Savoury sauces"],
+      "regulatoryStatus": "Authorised in GB and EU/NI.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "The sodium salt of glutamate—an amino acid naturally concentrated in ripe tomatoes, parmesan cheese, mushrooms, and soy sauce. Controlled double-blind trials have repeatedly failed to prove a universal reaction, though EFSA set a 30 mg/kg bw/day group ADI.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "EFSA Re-evaluation of Glutamic Acid & Glutamates (2017)", "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "whole-grain-oats",
+      "name": "Wholegrain oats",
+      "scientificName": "Avena sativa whole caryopsis",
+      "commonAliases": ["Rolled oats", "Porridge oats", "Oat flakes"],
+      "eNumber": null,
+      "group": "Minimally processed whole grains",
+      "isSeedOil": false,
+      "function": "Primary whole-grain food ingredient rich in beta-glucan soluble fibre, complex starch, and plant protein.",
+      "typicalApplications": ["Porridge", "Muesli", "Oatcakes", "Oat drinks"],
+      "regulatoryStatus": "Food ingredient; UK/EU allergen rules list Oats under Cereals containing gluten (avenin + frequent wheat/barley cross-contact unless certified gluten-free).",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "strong_scientific",
+      "plainEnglish": "Whole oat grains steamed and rolled. EFSA has approved an authorised health claim that 3 g/day of oat beta-glucan helps lower blood LDL cholesterol. Must be declared as a gluten cereal allergen on UK labels.",
+      "preferenceNote": null,
+      "references": [
+        { "title": "UK Allergen Labelling — Cereals containing gluten", "url": "https://www.gov.uk/understanding-food-labelling/allergen-labelling" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "cottonseed-oil",
+      "name": "Cottonseed oil",
+      "scientificName": "Gossypium hirsutum seed oil",
+      "commonAliases": ["Refined cottonseed oil"],
+      "eNumber": null,
+      "group": "Seed and vegetable oils",
+      "isSeedOil": true,
+      "function": "Neutral-tasting frying and baking oil extracted from cotton plant seeds.",
+      "typicalApplications": ["Imported snacks", "Crisps", "Commercial frying blends"],
+      "regulatoryStatus": "Permitted when refined to remove natural gossypol.",
+      "jurisdiction": "United Kingdom / European Union / US",
+      "evidenceQuality": "moderate_scientific",
+      "plainEnglish": "Oil pressed from cottonseeds and refined to remove gossypol. Higher in saturated fat (~26%) than sunflower or rapeseed oil, alongside ~52% polyunsaturated linoleic acid.",
+      "preferenceNote": "Tracked under user seed-oil preference filters.",
+      "references": [
+        { "title": "USDA FoodData Central — Vegetable Oils", "url": "https://fdc.nal.usda.gov/" }
+      ],
+      "lastReviewed": "2026-12-03"
+    },
+    {
+      "slug": "grapeseed-oil",
+      "name": "Grapeseed oil",
+      "scientificName": "Vitis vinifera seed oil",
+      "commonAliases": ["Grape seed oil"],
+      "eNumber": null,
+      "group": "Seed and vegetable oils",
+      "isSeedOil": true,
+      "function": "Light-flavoured oil pressed from wine-making grape seeds used in dressings, mayonnaise, and sautéing.",
+      "typicalApplications": ["Salad dressings", "Speciality mayonnaise", "Cooking oils"],
+      "regulatoryStatus": "Permitted food ingredient; monitored under Regulation (EU) 2023/915 for PAH limits during drying.",
+      "jurisdiction": "United Kingdom / European Union",
+      "evidenceQuality": "moderate_scientific",
+      "plainEnglish": "Oil extracted from grape seeds, containing ~70% linoleic omega-6 fatty acid and Vitamin E. Unrefined or improperly dried batches historically required monitoring for polycyclic aromatic hydrocarbons (PAHs), now strictly capped by law.",
+      "preferenceNote": "Tracked under user seed-oil preference filters.",
+      "references": [
+        { "title": "Regulation (EU) 2023/915 — Contaminants in Vegetable Oils", "url": "https://eur-lex.europa.eu/EN/legal-content/summary/maximum-levels-for-certain-contaminants-in-food.html" }
+      ],
+      "lastReviewed": "2026-12-03"
+    }
+  ]
+}
