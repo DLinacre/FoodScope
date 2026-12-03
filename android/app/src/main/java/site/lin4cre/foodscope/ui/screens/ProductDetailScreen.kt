@@ -219,7 +219,7 @@ fun ProductDetailScreen(
                                         type = "text/plain"
                                         putExtra(
                                             Intent.EXTRA_TEXT,
-                                            "FoodScope Report: ${product.productName ?: product.barcode} (${analysis.statusMessage}) — https://foodscope-nine.vercel.app/product/${product.barcode}",
+                                            "FoodScope Report: ${product.productName ?: product.barcode} (${analysis.statusMessage}) — https://foodscope-linacres-projects.vercel.app/product/${product.barcode}",
                                         )
                                     }
                                     context.startActivity(Intent.createChooser(shareIntent, "Share FoodScope summary"))

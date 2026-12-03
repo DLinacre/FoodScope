@@ -1,0 +1,65 @@
+name: Capture Genuine Website Screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Branch to capture screenshots on'
+        required: true
+        default: 'arena/3f906f0b-foodscope'
+
+permissions:
+  contents: write
+
+jobs:
+  capture-screenshots:
+    name: Capture Playwright Website Screenshots
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies & build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Capture genuine desktop & mobile screenshots
+        env:
+          FOODSCOPE_SCREENSHOT_DIR: docs/screenshots
+        run: |
+          npx next start -H 127.0.0.1 -p 3000 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:3000/api/v1/health >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          node scripts/playwright-verify.mjs
+
+      - name: Commit screenshots to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/
+          if git diff --cached --quiet; then
+            echo "No screenshot changes to commit."
+          else
+            git commit -m "docs: update verified Playwright screenshots"
+            git push origin "${{ github.event.inputs.branch }}"
+          fi

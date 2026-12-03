@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { getAllAdditives, getAllIngredients } from '@foodscope/core';
+import { getSiteUrl } from '@/lib/site-config';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://foodscope-nine.vercel.app';
+const SITE_URL = getSiteUrl();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [

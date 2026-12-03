@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getScoringMethodology, getSourcesManifest } from '@foodscope/core';
+import { APP_VERSION } from '@/lib/site-config';
 
 export async function GET() {
   const methodology = getScoringMethodology();
@@ -8,7 +9,7 @@ export async function GET() {
   return NextResponse.json({
     status: 'ok',
     service: 'LIN4CRE FoodScope API',
-    version: '0.1.0',
+    version: APP_VERSION,
     methodologyVersion: methodology.methodologyVersion,
     sourcesCount: sources.sources.length,
     timestamp: new Date().toISOString(),

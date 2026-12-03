@@ -152,3 +152,44 @@ describe('Alternatives Engine', () => {
     expect(alternatives[0].reasons.length).toBeGreaterThan(0);
   });
 });
+
+describe('Scientific Accuracy & Regulatory Guardrails', () => {
+  it('accurately flags GB vs NI regulatory divergence for E171 (Titanium dioxide)', () => {
+    const product = buildProductFromFixture(parityFixtures.cases[0].input);
+    product.additivesTags = ['en:e171'];
+    const result = evaluateProduct(product);
+    const e171 = result.additives.find((a) => a.code === 'E171');
+    expect(e171).toBeDefined();
+    expect(e171?.gbStatus).toContain('Authorised');
+    expect(e171?.niEuStatus).toContain('Not Authorised');
+    expect(e171?.scientificSummary.length).toBeGreaterThan(20);
+  });
+
+  it('never fabricates a score when required UK NPM nutriments are missing', () => {
+    const incomplete = buildProductFromFixture(parityFixtures.cases[0].input);
+    incomplete.nutriments = {
+      energyKj: null,
+      energyKcal: null,
+      fatG: null,
+      saturatedFatG: null,
+      carbohydratesG: null,
+      sugarsG: null,
+      fiberG: null,
+      proteinsG: null,
+      saltG: null,
+      sodiumG: null,
+      fruitsVegetablesNutsPercent: null,
+    };
+    const result = evaluateProduct(incomplete);
+    expect(result.calculable).toBe(false);
+    expect(result.overallScore).toBeNull();
+    expect(result.missingDataNotes.length).toBeGreaterThan(0);
+  });
+
+  it('normalizes UPC-A (12-digit) with spaces stripped and leading zeros preserved', () => {
+    const upca = validateAndNormalizeBarcode(' 012345 678905 ');
+    expect(upca.valid).toBe(true);
+    expect(upca.format).toBe('UPC-A');
+    expect(upca.normalized).toBe('012345678905');
+  });
+});

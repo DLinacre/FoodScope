@@ -7,22 +7,25 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag name (e.g. v0.1.0)'
+        description: 'Release tag name (e.g. v0.2.0)'
         required: true
-        default: 'v0.1.0'
 
 permissions:
   contents: write
 
 jobs:
   build-and-release:
-    name: Build & Publish GitHub Release
+    name: Build, Sign & Publish GitHub Release
     runs-on: ubuntu-latest
     steps:
       - name: Determine release tag
         id: tag
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          if [ -z "$TAG" ]; then
+            echo "Release tag is required." >&2
+            exit 1
+          fi
           echo "name=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Checkout repository
@@ -60,12 +63,15 @@ jobs:
         with:
           gradle-version: '8.11.1'
 
-      - name: Decode optional release keystore (if configured in repo secrets)
+      - name: Decode optional production release keystore
         id: keystore
         env:
           KEYSTORE_B64: ${{ secrets.FOODSCOPE_KEYSTORE_BASE64 }}
+          KEYSTORE_PW: ${{ secrets.FOODSCOPE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.FOODSCOPE_KEY_ALIAS }}
+          KEY_PW: ${{ secrets.FOODSCOPE_KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE_B64" ]; then
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PW" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PW" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "${{ runner.temp }}/release.jks"
             echo "signed=true" >> "$GITHUB_OUTPUT"
             echo "path=${{ runner.temp }}/release.jks" >> "$GITHUB_OUTPUT"
@@ -83,13 +89,30 @@ jobs:
         run: |
           gradle testDebugUnitTest lintDebug assembleDebug assembleRelease bundleRelease --no-daemon
 
-      - name: Stage release artifacts & SHA-256 checksums
+      - name: Verify APK metadata, signatures & stage release assets
+        id: stage
         run: |
           mkdir -p release-assets
-          cp android/app/build/outputs/apk/debug/*.apk release-assets/
-          cp android/app/build/outputs/apk/release/*.apk release-assets/
-          cp android/app/build/outputs/bundle/release/*.aab release-assets/
-          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          TAG="${{ steps.tag.outputs.name }}"
+          BUILD_TOOLS="${ANDROID_HOME:-/usr/local/lib/android/sdk}/build-tools/35.0.0"
+
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release-assets/FoodScope-${TAG}-debug.apk"
+
+          if [ "${{ steps.keystore.outputs.signed }}" = "true" ]; then
+            cp android/app/build/outputs/apk/release/app-release.apk "release-assets/FoodScope-${TAG}-release.apk"
+            cp android/app/build/outputs/bundle/release/app-release.aab "release-assets/FoodScope-${TAG}-release.aab"
+
+            "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "release-assets/FoodScope-${TAG}-release.apk" | tee release-assets/SIGNING_INFO.txt
+            FINGERPRINT=$(grep -i "SHA-256 digest" release-assets/SIGNING_INFO.txt | head -n 1 | awk '{print $NF}')
+            echo "fingerprint=$FINGERPRINT" >> "$GITHUB_OUTPUT"
+          else
+            cp android/app/build/outputs/apk/release/app-release-unsigned.apk "release-assets/app-release-unsigned.apk"
+            cp android/app/build/outputs/bundle/release/app-release.aab "release-assets/app-release-unsigned.aab"
+            echo "fingerprint=unsigned" >> "$GITHUB_OUTPUT"
+          fi
+
+          "$BUILD_TOOLS/aapt2" dump badging "release-assets/"*release*.apk | grep -E "package:|sdkVersion:|targetSdkVersion:" | tee -a release-assets/APK_METADATA.txt
+          (cd release-assets && sha256sum *.apk *.aab > SHA256SUMS.txt)
           cat release-assets/SHA256SUMS.txt
 
       - name: Create GitHub Release
@@ -103,6 +126,6 @@ jobs:
 
             - **Android Application ID**: `site.lin4cre.foodscope` (`minSdk 23`, `targetSdk 36`)
             - **Core Methodology**: `foodscope-score-v1` (`1.0.0`) verified with cross-platform TypeScript & Kotlin parity tests.
-            - **Signing Notice**: ${{ steps.keystore.outputs.signed == 'true' && 'Release APK and AAB are signed with the owner release keystore.' || 'Release APK (`app-release-unsigned.apk`) and AAB are **unsigned** because no owner release keystore secret is configured; `app-debug.apk` is debug-signed for direct sideloading/testing.' }}
+            - **Signing Status**: ${{ steps.keystore.outputs.signed == 'true' && format('Production APK and AAB signed and verified with `apksigner` (Cert SHA-256: `{0}`).', steps.stage.outputs.fingerprint) || 'Release APK (`app-release-unsigned.apk`) and AAB are **unsigned** because owner keystore secrets (`FOODSCOPE_KEYSTORE_*`) are not yet configured in GitHub Secrets. `FoodScope-*-debug.apk` is a debug test build (`site.lin4cre.foodscope.debug`).' }}
           files: |
             release-assets/*
