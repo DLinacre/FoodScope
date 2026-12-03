@@ -1,0 +1,5 @@
+-keepattributes *Annotation*
+-keep class kotlinx.serialization.** { *; }
+-keepclassmembers class site.lin4cre.foodscope.core.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
