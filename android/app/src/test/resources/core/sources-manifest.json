@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "lastReviewed": "2026-12-03",
+  "sources": [
+    {
+      "id": "open-food-facts",
+      "name": "Open Food Facts (API v3 & Search-a-licious)",
+      "provider": "Open Food Facts",
+      "url": "https://world.openfoodfacts.org/",
+      "apiDocsUrl": "https://openfoodfacts.github.io/openfoodfacts-server/api/",
+      "licence": "Open Database License (ODbL v1.0); database contents under DbCL v1.0; product images under CC BY-SA 3.0",
+      "licenceUrl": "https://world.openfoodfacts.org/terms-of-use",
+      "jurisdiction": "Global (with UK product filtering where applicable)",
+      "rateLimit": "15 product reads/min/IP; 10 search requests/min/IP",
+      "limitations": "Voluntarily crowd-sourced product data. Records may be incomplete, outdated, or differ from current UK retail packaging. Always verify physical product labels."
+    },
+    {
+      "id": "uk-fsa-regulated-products",
+      "name": "UK Food Standards Agency — Register of Regulated Food and Feed Products (Great Britain)",
+      "provider": "Food Standards Agency (FSA)",
+      "url": "https://data.food.gov.uk/regulated-products/food_authorisations",
+      "apiDocsUrl": "https://data.food.gov.uk/regulated-products/doc/reference",
+      "licence": "Open Government Licence v3.0 (OGL 3)",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "jurisdiction": "Great Britain (England, Scotland, Wales). Northern Ireland follows EU food additive rules under the Windsor Framework.",
+      "lastUpdated": "2026-02-19",
+      "limitations": "Authorisation in Great Britain is subject to food category restrictions and maximum permitted levels in Assimilated Regulation (EC) No 1333/2008. An E-number being authorised does not mean unlimited use in every food."
+    },
+    {
+      "id": "efsa-openfoodtox",
+      "name": "EFSA Chemical Hazards Database (OpenFoodTox 3.0)",
+      "provider": "European Food Safety Authority (EFSA)",
+      "url": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox",
+      "datasetUrl": "https://zenodo.org/records/19388272",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "jurisdiction": "European Union (scientific reference for EU and NI, widely cited by UK FSA risk assessments)",
+      "lastUpdated": "2026-04-30",
+      "limitations": "OpenFoodTox summarises chemical hazard identification and toxicological reference values (ADI, TDI, TWI, BMDL) from EFSA outputs. Presence of a substance in OpenFoodTox does not mean it is present in a scanned food product."
+    },
+    {
+      "id": "uk-gov-allergens",
+      "name": "UK Regulated Allergen Labelling Guidance (14 Mandatory Allergens)",
+      "provider": "UK Government & Food Standards Agency",
+      "url": "https://www.gov.uk/understanding-food-labelling/allergen-labelling",
+      "licence": "Open Government Licence v3.0 (OGL 3)",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "jurisdiction": "United Kingdom (England, Scotland, Wales, Northern Ireland)",
+      "limitations": "Precautionary allergen labelling ('may contain') is voluntary and not uniformly recorded in crowd-sourced databases. People with severe allergies must always read physical packaging."
+    },
+    {
+      "id": "uk-npm",
+      "name": "UK Nutrient Profiling Model (2004/2005 & 2018 Review)",
+      "provider": "Department of Health and Social Care / Food Standards Agency",
+      "url": "https://www.gov.uk/government/publications/nutrient-profiling-model-2018/nutrient-profiling-model-2018-technical-guidance",
+      "licence": "Open Government Licence v3.0 (OGL 3)",
+      "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "jurisdiction": "United Kingdom",
+      "limitations": "FoodScope Score v1.0.0 applies the UK NPM 2004/2005 point thresholds because retail labels and Open Food Facts provide total sugars rather than free sugars required by the 2018 model."
+    },
+    {
+      "id": "nova-classification",
+      "name": "NOVA Food Classification System (Groups 1–4)",
+      "provider": "Monteiro et al. / Public Health Nutrition",
+      "url": "https://world.openfoodfacts.org/nova",
+      "licence": "Academic / Public Health Reference",
+      "jurisdiction": "International",
+      "limitations": "Processing classification indicates extent and purpose of industrial processing, not overall nutritional adequacy on its own. Some fortified or culinary products fall into Group 3 or 4 despite useful nutrients."
+    }
+  ]
+}

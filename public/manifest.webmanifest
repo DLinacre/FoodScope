@@ -1,0 +1,29 @@
+{
+  "name": "LIN4CRE FoodScope",
+  "short_name": "FoodScope",
+  "description": "Free, privacy-first food scanner, ingredient intelligence library, and evidence-based FoodScope Score.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090E0C",
+  "theme_color": "#090E0C",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

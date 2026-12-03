@@ -1,0 +1,195 @@
+{
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "minimally-processed-oats",
+      "description": "Wholegrain oats with complete nutrition and gluten allergen",
+      "input": {
+        "barcode": "5000123456782",
+        "productName": "Wholegrain Porridge Oats",
+        "ingredientsText": "Wholegrain rolled oats (100%)",
+        "additivesTags": [],
+        "allergensTags": ["en:gluten"],
+        "tracesTags": [],
+        "novaGroupFromSource": 1,
+        "isBeverage": false,
+        "nutriments": {
+          "energyKj": 1560,
+          "energyKcal": 370,
+          "fatG": 7.5,
+          "saturatedFatG": 1.3,
+          "carbohydratesG": 60,
+          "sugarsG": 1.1,
+          "fiberG": 9.0,
+          "proteinsG": 12.0,
+          "saltG": 0.01,
+          "sodiumG": 0.004,
+          "fruitsVegetablesNutsPercent": 0
+        }
+      },
+      "expected": {
+        "calculable": true,
+        "npmNetScore": -5,
+        "nutritionScore": 57,
+        "processingScore": 20,
+        "additiveContextScore": 10,
+        "overallScore": 87,
+        "novaGroup": 1,
+        "detectedAdditivesCount": 0,
+        "declaredAllergenIds": ["gluten"]
+      }
+    },
+    {
+      "id": "protein-cap-chocolate-spread",
+      "description": "High energy/sugar/sat-fat spread triggering UK NPM protein cap (A >= 11, FVN < 5)",
+      "input": {
+        "barcode": "3017620422003",
+        "productName": "Hazelnut Cocoa Spread",
+        "ingredientsText": "Sugar, palm oil, hazelnuts (13%), skimmed milk powder (8.7%), fat-reduced cocoa (7.4%), emulsifier: lecithins (soya), vanillin.",
+        "additivesTags": ["en:e322"],
+        "allergensTags": ["en:milk", "en:nuts", "en:soybeans"],
+        "tracesTags": [],
+        "novaGroupFromSource": 4,
+        "isBeverage": false,
+        "nutriments": {
+          "energyKj": 2252,
+          "energyKcal": 539,
+          "fatG": 30.9,
+          "saturatedFatG": 10.6,
+          "carbohydratesG": 57.5,
+          "sugarsG": 56.3,
+          "fiberG": 0,
+          "proteinsG": 6.3,
+          "saltG": 0.107,
+          "sodiumG": 0.0428,
+          "fruitsVegetablesNutsPercent": 13
+        }
+      },
+      "expected": {
+        "calculable": true,
+        "npmNetScore": 26,
+        "nutritionScore": 18,
+        "processingScore": 0,
+        "additiveContextScore": 10,
+        "overallScore": 28,
+        "novaGroup": 4,
+        "detectedAdditivesCount": 1,
+        "declaredAllergenIds": ["milk", "nuts", "soya"]
+      }
+    },
+    {
+      "id": "flagged-additives-soda",
+      "description": "Artificially coloured/sweetened drink with E102, E211, E951",
+      "input": {
+        "barcode": "0123456789012",
+        "productName": "Test Citrus Zero",
+        "ingredientsText": "Carbonated water, citric acid (E330), aspartame (E951), sodium benzoate (E211), tartrazine (E102), flavouring.",
+        "additivesTags": ["en:e330", "en:e951", "en:e211", "en:e102"],
+        "allergensTags": [],
+        "tracesTags": [],
+        "novaGroupFromSource": 4,
+        "isBeverage": true,
+        "nutriments": {
+          "energyKj": 4,
+          "energyKcal": 1,
+          "fatG": 0,
+          "saturatedFatG": 0,
+          "carbohydratesG": 0,
+          "sugarsG": 0,
+          "fiberG": 0,
+          "proteinsG": 0,
+          "saltG": 0.05,
+          "sodiumG": 0.02,
+          "fruitsVegetablesNutsPercent": 0
+        }
+      },
+      "expected": {
+        "calculable": true,
+        "npmNetScore": 0,
+        "nutritionScore": 51,
+        "processingScore": 0,
+        "additiveContextScore": 2,
+        "overallScore": 53,
+        "novaGroup": 4,
+        "detectedAdditivesCount": 4,
+        "declaredAllergenIds": []
+      }
+    },
+    {
+      "id": "missing-nutrition-insufficient",
+      "description": "Missing nutrition must return insufficient data instead of fabricating a score",
+      "input": {
+        "barcode": "5012345678900",
+        "productName": "Unlabelled Market Item",
+        "ingredientsText": "Wheat flour, water, salt, yeast.",
+        "additivesTags": [],
+        "allergensTags": [],
+        "tracesTags": [],
+        "novaGroupFromSource": 3,
+        "isBeverage": false,
+        "nutriments": {
+          "energyKj": null,
+          "energyKcal": null,
+          "fatG": null,
+          "saturatedFatG": null,
+          "carbohydratesG": null,
+          "sugarsG": null,
+          "fiberG": null,
+          "proteinsG": null,
+          "saltG": null,
+          "sodiumG": null,
+          "fruitsVegetablesNutsPercent": null
+        }
+      },
+      "expected": {
+        "calculable": false,
+        "npmNetScore": null,
+        "nutritionScore": null,
+        "processingScore": 10,
+        "additiveContextScore": 10,
+        "overallScore": null,
+        "novaGroup": 3,
+        "detectedAdditivesCount": 0,
+        "declaredAllergenIds": []
+      }
+    },
+    {
+      "id": "missing-ingredients-insufficient-overall",
+      "description": "Nutrition present but ingredients and NOVA missing: NPM calculable, overall FoodScope Score null",
+      "input": {
+        "barcode": "5099999000018",
+        "productName": "Partial Record Food",
+        "ingredientsText": null,
+        "additivesTags": [],
+        "allergensTags": [],
+        "tracesTags": [],
+        "novaGroupFromSource": null,
+        "isBeverage": false,
+        "nutriments": {
+          "energyKj": 600,
+          "energyKcal": 143,
+          "fatG": 2,
+          "saturatedFatG": 0.5,
+          "carbohydratesG": 24,
+          "sugarsG": 3,
+          "fiberG": 2.5,
+          "proteinsG": 5.0,
+          "saltG": 0.4,
+          "sodiumG": 0.16,
+          "fruitsVegetablesNutsPercent": null
+        }
+      },
+      "expected": {
+        "calculable": false,
+        "npmNetScore": -3,
+        "nutritionScore": 55,
+        "processingScore": null,
+        "additiveContextScore": null,
+        "overallScore": null,
+        "novaGroup": null,
+        "detectedAdditivesCount": 0,
+        "declaredAllergenIds": []
+      }
+    }
+  ]
+}

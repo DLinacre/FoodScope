@@ -1,0 +1,113 @@
+{
+  "version": "1.0.0",
+  "lastReviewed": "2026-12-03",
+  "productSpecificDefaultMessage": "No product-specific laboratory data available.",
+  "policy": "A barcode scan or ingredient list cannot establish the concentration of heavy metals, microplastics, mycotoxins, or pesticide residues in an individual batch. FoodScope never extrapolates general research to specific retail products unless a verified, traceable laboratory report exists for that exact product.",
+  "contaminants": [
+    {
+      "slug": "lead",
+      "name": "Lead (Pb)",
+      "category": "Heavy metal",
+      "efsaReferenceValue": "No safe threshold (BMDL01 0.50 µg/kg bw/day developmental neurotoxicity; BMDL10 0.63 µg/kg bw/day nephrotoxicity)",
+      "efsaYear": 2010,
+      "regulatoryFramework": "Commission Regulation (EU) 2023/915 & Assimilated UK contaminant maximum levels",
+      "commonDietarySources": "Cereals, root vegetables, tap water, cocoa products, spices, and certain seafood due to environmental uptake.",
+      "summary": "In 2010, EFSA withdrew the previous provisional tolerable weekly intake for lead because dose-response modelling showed no clear safe threshold below which neurodevelopmental effects in children and cardiovascular/renal effects in adults are absent.",
+      "evidenceClassification": "strong_scientific",
+      "sourceName": "EFSA CONTAM Panel — Scientific Opinion on Lead in Food (2010)",
+      "sourceUrl": "https://www.efsa.europa.eu/en/topics/topic/metals-contaminants-food"
+    },
+    {
+      "slug": "cadmium",
+      "name": "Cadmium (Cd)",
+      "category": "Heavy metal",
+      "efsaReferenceValue": "TWI 2.5 µg/kg body weight per week",
+      "efsaYear": 2011,
+      "regulatoryFramework": "Commission Regulation (EU) 2023/915 (maximum levels in cocoa, cereals, leafy greens, molluscs)",
+      "commonDietarySources": "Grains and cereal products, potatoes, leafy vegetables, oilseeds, dark chocolate/cocoa, and shellfish.",
+      "summary": "Cadmium accumulates primarily in the kidneys and liver with a long biological half-life. EFSA confirmed a Tolerable Weekly Intake (TWI) of 2.5 µg/kg bw in 2011, noting that mean adult intake sits close to the TWI and vegetarians or high consumers of grains/cocoa may exceed it.",
+      "evidenceClassification": "strong_scientific",
+      "sourceName": "EFSA CONTAM Panel — Cadmium in Food (2009/2011)",
+      "sourceUrl": "https://www.efsa.europa.eu/en/topics/topic/metals-contaminants-food"
+    },
+    {
+      "slug": "mercury",
+      "name": "Mercury & Methylmercury (Hg)",
+      "category": "Heavy metal",
+      "efsaReferenceValue": "Methylmercury TWI 1.3 µg/kg bw/week; Inorganic mercury TWI 4.0 µg/kg bw/week",
+      "efsaYear": 2026,
+      "regulatoryFramework": "Commission Regulation (EU) 2023/915 & UK FSA fish consumption advice",
+      "commonDietarySources": "Predatory marine fish (tuna, swordfish, king mackerel, shark) for methylmercury; other foods for trace inorganic mercury.",
+      "summary": "Methylmercury bioaccumulates in aquatic food chains and affects the developing nervous system. In June 2026, EFSA re-confirmed the 2012 TWIs (1.3 µg/kg bw/week for methylmercury; 4 µg/kg bw/week for inorganic mercury) while carrying out a broader fish risk-benefit assessment due late 2027.",
+      "evidenceClassification": "strong_scientific",
+      "sourceName": "EFSA Metals as Contaminants in Food (reviewed June 2026)",
+      "sourceUrl": "https://www.efsa.europa.eu/en/topics/topic/metals-contaminants-food"
+    },
+    {
+      "slug": "inorganic-arsenic",
+      "name": "Inorganic Arsenic (iAs)",
+      "category": "Metalloid contaminant",
+      "efsaReferenceValue": "No safe threshold (BMDL05 0.06 µg/kg bw/day updated 2024)",
+      "efsaYear": 2024,
+      "regulatoryFramework": "Commission Regulation (EU) 2023/915 (strict limits for rice, rice waffles, and infant rice products)",
+      "commonDietarySources": "Rice and rice-based products, drinking water, certain grains, and seaweed (where organic arsenosugars also occur).",
+      "summary": "In January 2024, EFSA updated its risk assessment of inorganic arsenic in food, lowering the benchmark dose lower confidence limit (BMDL05) to 0.06 µg/kg bw/day for skin cancer risk and confirming that dietary exposure raises a health concern.",
+      "evidenceClassification": "strong_scientific",
+      "sourceName": "EFSA Update of Risk Assessment of Inorganic Arsenic in Food (2024)",
+      "sourceUrl": "https://www.efsa.europa.eu/en/topics/topic/metals-contaminants-food"
+    },
+    {
+      "slug": "microplastics",
+      "name": "Microplastics & Nanoplastics",
+      "category": "Emerging physical/chemical contaminant",
+      "efsaReferenceValue": "Insufficient toxicological data to establish a human TDI/TWI",
+      "efsaYear": 2024,
+      "regulatoryFramework": "No statutory food maximum levels currently established in GB or EU; active EFSA & WHO monitoring",
+      "commonDietarySources": "Bottled water, seafood (filter-feeding bivalves), table salt, packaged beverages, and airborne/processing contamination.",
+      "summary": "Both EFSA and the WHO note that while microplastic particles are detected in foods and beverages using evolving analytical methods (micro-FTIR, Raman, pyrolysis-GC/MS), standardised exposure and human health risk thresholds remain limited, particularly for particles <10 µm (nanoplastics).",
+      "evidenceClassification": "limited_emerging",
+      "sourceName": "EFSA & WHO Dietary Microplastics Assessments",
+      "sourceUrl": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox"
+    },
+    {
+      "slug": "mycotoxins",
+      "name": "Mycotoxins (Aflatoxins & Ochratoxin A)",
+      "category": "Fungal toxins",
+      "efsaReferenceValue": "Aflatoxins: genotoxic carcinogen, no TDI (ALARA); Ochratoxin A: BMDL10 4.73 µg/kg bw/day (non-neoplastic) & 14.5 µg/kg bw/day (neoplastic)",
+      "efsaYear": 2020,
+      "regulatoryFramework": "Commission Regulation (EU) 2023/915 & UK FSA import border controls",
+      "commonDietarySources": "Nuts (peanuts, pistachios), dried fruit, spices, coffee, cocoa, oats, and maize stored in warm/humid conditions.",
+      "summary": "Mycotoxins are toxic secondary metabolites produced by Aspergillus, Penicillium, and Fusarium moulds. Regulated supply chains test batches against strict statutory maximum levels before retail sale.",
+      "evidenceClassification": "strong_scientific",
+      "sourceName": "EFSA CONTAM Panel & Regulation (EU) 2023/915",
+      "sourceUrl": "https://eur-lex.europa.eu/EN/legal-content/summary/maximum-levels-for-certain-contaminants-in-food.html"
+    },
+    {
+      "slug": "acrylamide",
+      "name": "Acrylamide",
+      "category": "Process contaminant",
+      "efsaReferenceValue": "No TDI (genotoxic carcinogen); BMDL10 0.17 mg/kg bw/day (neoplastic effects)",
+      "efsaYear": 2015,
+      "regulatoryFramework": "Commission Regulation (EU) 2017/2158 (benchmark levels & mitigation measures retained in GB)",
+      "commonDietarySources": "Potato crisps, chips/fries, toast, biscuits, crackers, breakfast cereals, and roasted coffee.",
+      "summary": "Acrylamide forms naturally during high-temperature cooking (>120°C) such as frying, roasting, or baking via the Maillard reaction between asparagine and reducing sugars. Manufacturers follow mandatory mitigation codes to keep levels below benchmark values.",
+      "evidenceClassification": "strong_scientific",
+      "sourceName": "EFSA Scientific Opinion on Acrylamide in Food",
+      "sourceUrl": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox"
+    },
+    {
+      "slug": "glyphosate",
+      "name": "Glyphosate Residues",
+      "category": "Herbicide residue",
+      "efsaReferenceValue": "ADI 0.5 mg/kg bw/day; ARfD 0.5 mg/kg bw",
+      "efsaYear": 2023,
+      "regulatoryFramework": "GB & EU Maximum Residue Levels (MRLs); EFSA peer review July 2023",
+      "commonDietarySources": "Trace agricultural residues occasionally detected in conventionally grown cereals, oats, pulses, and oilseeds within statutory MRLs.",
+      "summary": "In July 2023, EFSA published its peer review of glyphosate (ADI 0.5 mg/kg bw/day), identifying no critical areas of concern for human dietary exposure while noting data gaps in ecotoxicology and dietary residue assessment of minor crops. IARC classified glyphosate as Group 2A (probably carcinogenic) in 2015 based largely on occupational/animal studies, reflecting different hazard vs. risk frameworks.",
+      "evidenceClassification": "moderate_scientific",
+      "sourceName": "EFSA Peer Review of the Pesticide Risk Assessment of Glyphosate (2023)",
+      "sourceUrl": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox"
+    }
+  ],
+  "productReports": []
+}

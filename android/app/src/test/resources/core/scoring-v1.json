@@ -1,0 +1,230 @@
+{
+  "schemaVersion": "1.0.0",
+  "methodologyId": "foodscope-score-v1",
+  "methodologyVersion": "1.0.0",
+  "publishedAt": "2026-12-03",
+  "disclaimer": "FoodScope Score is an informational food-label interpretation metric (0-100). It is not an official government rating, medical diagnosis, or safety guarantee.",
+  "requiredCoreNutrients": [
+    "energyKj",
+    "saturatedFatG",
+    "sugarsG",
+    "saltG",
+    "proteinsG"
+  ],
+  "optionalNutrients": [
+    "fiberG",
+    "fruitsVegetablesNutsPercent"
+  ],
+  "requiresIngredientsOrNovaForOverallScore": true,
+  "nutrientModel": {
+    "name": "UK Food Standards Agency Nutrient Profiling Model (2004/2005)",
+    "sourceUrl": "https://www.gov.uk/government/publications/the-nutrient-profiling-model",
+    "reviewReferenceUrl": "https://www.gov.uk/government/publications/nutrient-profiling-model-2018/nutrient-profiling-model-2018-technical-guidance",
+    "notes": "Uses UK NPM 2004/2005 thresholds because nutrition labels and Open Food Facts report total sugars per 100g rather than free sugars required by the 2018 revision.",
+    "proteinCutoffAPoints": 11,
+    "proteinRequiresFvnPoints": 5,
+    "foodLessHealthyThreshold": 4,
+    "drinkLessHealthyThreshold": 1,
+    "aPointsThresholds": {
+      "energyKj": [335, 670, 1005, 1340, 1675, 2010, 2345, 2680, 3015, 3350],
+      "saturatedFatG": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "sugarsG": [4.5, 9, 13.5, 18, 22.5, 27, 31, 36, 40, 45],
+      "sodiumMg": [90, 180, 270, 360, 450, 540, 630, 720, 810, 900]
+    },
+    "cPointsThresholds": {
+      "fvnPercent": [
+        { "minExclusive": 80, "points": 5 },
+        { "minExclusive": 60, "points": 2 },
+        { "minExclusive": 40, "points": 1 }
+      ],
+      "fiberAoacG": [0.9, 1.9, 2.8, 3.7, 4.7],
+      "proteinsG": [1.6, 3.2, 4.8, 6.4, 8.0]
+    },
+    "netScoreRange": {
+      "min": -15,
+      "max": 40
+    }
+  },
+  "weights": {
+    "nutritionMax": 70,
+    "processingMax": 20,
+    "additiveContextMax": 10
+  },
+  "novaProcessingPoints": {
+    "1": 20,
+    "2": 15,
+    "3": 10,
+    "4": 0
+  },
+  "additiveContextDeductions": {
+    "high_regulatory_note": 4,
+    "moderate_scientific_note": 2,
+    "established_low_concern": 0,
+    "unassessed_in_local_register": 0
+  },
+  "scoreBands": [
+    { "min": 75, "max": 100, "id": "strong", "label": "Strong Nutritional & Ingredient Profile" },
+    { "min": 55, "max": 74, "id": "moderate", "label": "Balanced with Trade-offs" },
+    { "min": 35, "max": 54, "id": "caution", "label": "Nutritionally Dense or Ultra-Processed" },
+    { "min": 0, "max": 34, "id": "poor", "label": "High Concern Profile" }
+  ],
+  "novaMarkers": {
+    "group4Markers": [
+      "high fructose corn syrup",
+      "glucose-fructose syrup",
+      "glucose fructose syrup",
+      "invert sugar",
+      "hydrogenated",
+      "interesterified",
+      "modified starch",
+      "modified maize starch",
+      "modified corn starch",
+      "maltodextrin",
+      "dextrose",
+      "protein isolate",
+      "hydrolysed vegetable protein",
+      "hydrolyzed vegetable protein",
+      "mechanically separated",
+      "flavouring",
+      "flavoring",
+      "artificial flavour",
+      "smoke flavouring"
+    ],
+    "group4AdditiveCategories": [
+      "sweetener",
+      "colour",
+      "flavour_enhancer",
+      "emulsifier",
+      "humectant",
+      "glazing_agent",
+      "gelling_agent",
+      "thickener",
+      "bulking_agent",
+      "foaming_agent",
+      "firming_agent"
+    ],
+    "group3Indicators": [
+      "salt",
+      "sugar",
+      "brine",
+      "vinegar",
+      "olive oil",
+      "sunflower oil",
+      "rapeseed oil",
+      "smoked",
+      "cured",
+      "fermented"
+    ],
+    "group2Indicators": [
+      "butter",
+      "olive oil",
+      "sunflower oil",
+      "rapeseed oil",
+      "vegetable oil",
+      "sugar",
+      "honey",
+      "maple syrup",
+      "salt",
+      "flour"
+    ]
+  },
+  "ukAllergens": [
+    {
+      "id": "celery",
+      "name": "Celery",
+      "offTag": "en:celery",
+      "keywords": ["celery", "celeriac", "celery salt", "celery seed"]
+    },
+    {
+      "id": "gluten",
+      "name": "Cereals containing gluten",
+      "offTag": "en:gluten",
+      "keywords": ["wheat", "barley", "rye", "oats", "spelt", "kamut", "khorasan", "gluten", "triticale", "semolina", "durum"]
+    },
+    {
+      "id": "crustaceans",
+      "name": "Crustaceans",
+      "offTag": "en:crustaceans",
+      "keywords": ["crustacean", "prawn", "shrimp", "crab", "lobster", "crayfish", "langoustine", "scampi"]
+    },
+    {
+      "id": "eggs",
+      "name": "Eggs",
+      "offTag": "en:eggs",
+      "keywords": ["egg", "eggs", "egg white", "egg yolk", "albumen", "albumin", "lysozyme", "e1105"]
+    },
+    {
+      "id": "fish",
+      "name": "Fish",
+      "offTag": "en:fish",
+      "keywords": ["fish", "cod", "salmon", "tuna", "haddock", "anchovy", "anchovies", "sardine", "mackerel", "trout", "pollock", "isinglass"]
+    },
+    {
+      "id": "lupin",
+      "name": "Lupin",
+      "offTag": "en:lupin",
+      "keywords": ["lupin", "lupine", "lupin flour"]
+    },
+    {
+      "id": "milk",
+      "name": "Milk",
+      "offTag": "en:milk",
+      "keywords": ["milk", "whey", "casein", "caseinate", "lactose", "butter", "buttermilk", "cream", "cheese", "yoghurt", "yogurt", "skimmed milk", "milk powder"]
+    },
+    {
+      "id": "molluscs",
+      "name": "Molluscs",
+      "offTag": "en:molluscs",
+      "keywords": ["mollusc", "mollusk", "mussel", "oyster", "squid", "calamari", "octopus", "clam", "scallop", "cockle", "whelk", "snail"]
+    },
+    {
+      "id": "mustard",
+      "name": "Mustard",
+      "offTag": "en:mustard",
+      "keywords": ["mustard", "mustard seed", "mustard flour"]
+    },
+    {
+      "id": "nuts",
+      "name": "Tree nuts",
+      "offTag": "en:nuts",
+      "keywords": ["almond", "hazelnut", "walnut", "cashew", "pecan", "brazil nut", "pistachio", "macadamia", "queensland nut", "praline", "marzipan"]
+    },
+    {
+      "id": "peanuts",
+      "name": "Peanuts",
+      "offTag": "en:peanuts",
+      "keywords": ["peanut", "peanuts", "groundnut", "arachis oil"]
+    },
+    {
+      "id": "sesame",
+      "name": "Sesame",
+      "offTag": "en:sesame-seeds",
+      "keywords": ["sesame", "sesame seed", "tahini", "sesame oil"]
+    },
+    {
+      "id": "soya",
+      "name": "Soya",
+      "offTag": "en:soybeans",
+      "keywords": ["soya", "soy", "soybean", "soya bean", "soya lecithin", "soy lecithin", "tofu", "edamame", "tempeh", "miso"]
+    },
+    {
+      "id": "sulphites",
+      "name": "Sulphur dioxide and sulphites (>10 mg/kg or mg/L)",
+      "offTag": "en:sulphur-dioxide-and-sulphites",
+      "keywords": ["sulphite", "sulfite", "sulphur dioxide", "sulfur dioxide", "metabisulphite", "metabisulfite", "e220", "e221", "e222", "e223", "e224", "e226", "e227", "e228"]
+    }
+  ],
+  "seedAndVegetableOils": [
+    { "id": "sunflower_oil", "name": "Sunflower oil", "isSeedOil": true, "keywords": ["sunflower oil", "high oleic sunflower oil"] },
+    { "id": "rapeseed_oil", "name": "Rapeseed / Canola oil", "isSeedOil": true, "keywords": ["rapeseed oil", "canola oil", "colza oil"] },
+    { "id": "soybean_oil", "name": "Soybean oil", "isSeedOil": true, "keywords": ["soybean oil", "soya oil", "soy oil"] },
+    { "id": "corn_oil", "name": "Corn / Maize oil", "isSeedOil": true, "keywords": ["corn oil", "maize oil"] },
+    { "id": "cottonseed_oil", "name": "Cottonseed oil", "isSeedOil": true, "keywords": ["cottonseed oil"] },
+    { "id": "grapeseed_oil", "name": "Grapeseed oil", "isSeedOil": true, "keywords": ["grapeseed oil", "grape seed oil"] },
+    { "id": "safflower_oil", "name": "Safflower oil", "isSeedOil": true, "keywords": ["safflower oil"] },
+    { "id": "sesame_oil", "name": "Sesame oil", "isSeedOil": true, "keywords": ["sesame oil"] },
+    { "id": "palm_oil", "name": "Palm oil / Palm kernel oil", "isSeedOil": false, "keywords": ["palm oil", "palm fat", "palm kernel oil", "palm olein"] },
+    { "id": "olive_oil", "name": "Olive oil", "isSeedOil": false, "keywords": ["olive oil", "extra virgin olive oil"] },
+    { "id": "coconut_oil", "name": "Coconut oil", "isSeedOil": false, "keywords": ["coconut oil", "copra oil"] }
+  ]
+}
