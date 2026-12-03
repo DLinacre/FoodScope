@@ -16,6 +16,7 @@ import {
 } from '@foodscope/core';
 import { BarcodeQuickLookup } from '@/components/BarcodeQuickLookup';
 import { EvidenceBadge } from '@/components/EvidenceBadge';
+import { APP_VERSION } from '@/lib/site-config';
 
 export default function HomePage() {
   const featuredIngredients = getAllIngredients().slice(0, 3);
@@ -28,7 +29,7 @@ export default function HomePage() {
       <section className="grid gap-10 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-7">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--fs-border)] bg-[var(--fs-surface)] px-3.5 py-1 text-xs font-semibold text-[var(--fs-accent)]">
-            <span>LIN4CRE FoodScope v0.1.0</span>
+            <span>LIN4CRE FoodScope v{APP_VERSION}</span>
             <span className="text-[var(--fs-ink-muted)]">·</span>
             <span className="text-[var(--fs-ink-muted)]">Free · Open Methodology</span>
           </div>
