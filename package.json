@@ -22,8 +22,8 @@
     "sync:assets": "node scripts/sync-core-assets.mjs"
   },
   "dependencies": {
-    "@zxing/browser": "^0.1.5",
-    "@zxing/library": "^0.21.3",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
     "lucide-react": "^0.511.0",
     "next": "^16.5.0",
     "react": "^19.3.1",
