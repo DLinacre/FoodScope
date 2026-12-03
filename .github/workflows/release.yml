@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
 
 permissions:
   contents: write
@@ -13,6 +19,12 @@ jobs:
     name: Build & Publish GitHub Release
     runs-on: ubuntu-latest
     steps:
+      - name: Determine release tag
+        id: tag
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "name=$TAG" >> "$GITHUB_OUTPUT"
+
       - name: Checkout repository
         uses: actions/checkout@v4
 
@@ -83,9 +95,11 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: "FoodScope ${{ github.ref_name }}"
+          tag_name: ${{ steps.tag.outputs.name }}
+          target_commitish: main
+          name: "FoodScope ${{ steps.tag.outputs.name }}"
           body: |
-            ## LIN4CRE FoodScope ${{ github.ref_name }}
+            ## LIN4CRE FoodScope ${{ steps.tag.outputs.name }}
 
             - **Android Application ID**: `site.lin4cre.foodscope` (`minSdk 23`, `targetSdk 36`)
             - **Core Methodology**: `foodscope-score-v1` (`1.0.0`) verified with cross-platform TypeScript & Kotlin parity tests.
