@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { APP_VERSION } from '@/lib/site-config';
 
 export function Footer() {
   return (
@@ -25,7 +26,7 @@ export function Footer() {
               <li><Link href="/scan" className="hover:text-[var(--fs-accent)]">Web Barcode &amp; OCR Scanner</Link></li>
               <li><Link href="/compare" className="hover:text-[var(--fs-accent)]">Compare Products</Link></li>
               <li><Link href="/download" className="hover:text-[var(--fs-accent)]">Android App (APK)</Link></li>
-              <li><Link href="/changelog" className="hover:text-[var(--fs-accent)]">Changelog (v0.1.0)</Link></li>
+              <li><Link href="/changelog" className="hover:text-[var(--fs-accent)]">Changelog (v{APP_VERSION})</Link></li>
             </ul>
           </div>
 

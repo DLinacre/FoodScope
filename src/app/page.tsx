@@ -296,7 +296,7 @@ export default function HomePage() {
               href="/download"
               className="rounded-xl bg-[var(--fs-accent)] px-4 py-2.5 text-sm font-semibold text-black hover:opacity-90"
             >
-              Download Android APK (v0.1.0)
+              Download Android APK (v{APP_VERSION})
             </Link>
             <Link
               href="/scan"
