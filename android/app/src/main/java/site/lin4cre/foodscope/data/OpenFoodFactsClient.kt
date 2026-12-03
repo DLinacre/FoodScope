@@ -16,7 +16,10 @@ import okhttp3.Request
 import site.lin4cre.foodscope.core.NormalizedProduct
 import site.lin4cre.foodscope.core.NutrimentValuesPer100g
 import site.lin4cre.foodscope.core.ProductSourceMetadata
-import java.time.Instant
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 sealed class OffProductResult {
@@ -297,10 +300,16 @@ class OpenFoodFactsClient {
             source = ProductSourceMetadata(
                 sourceName = "Open Food Facts (ODbL)",
                 sourceRecordUrl = "https://world.openfoodfacts.org/product/$code",
-                fetchedAtIso = Instant.now().toString(),
+                fetchedAtIso = utcNowIso(),
                 dataCompletenessState = completeness,
                 missingFields = missingFields,
             ),
         )
+    }
+
+    private fun utcNowIso(): String {
+        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+        sdf.timeZone = TimeZone.getTimeZone("UTC")
+        return sdf.format(Date())
     }
 }

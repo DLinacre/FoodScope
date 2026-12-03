@@ -15,7 +15,10 @@ import site.lin4cre.foodscope.core.PersonalFoodProfile
 import site.lin4cre.foodscope.core.ProductAlternative
 import site.lin4cre.foodscope.core.ProductAnalysisReport
 import site.lin4cre.foodscope.core.ProductSourceMetadata
-import java.time.Instant
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 sealed class LookupOutcome {
     data class Ready(val report: ProductAnalysisReport, val fromOfflineCache: Boolean) : LookupOutcome()
@@ -157,7 +160,7 @@ class FoodScopeRepository(context: Context) {
             source = ProductSourceMetadata(
                 sourceName = "On-device ML Kit OCR / Manual Entry",
                 sourceRecordUrl = "local://ocr-scan",
-                fetchedAtIso = Instant.now().toString(),
+                fetchedAtIso = utcNowIso(),
                 dataCompletenessState = if (nutriments.energyKj != null || nutriments.energyKcal != null) "partial" else "minimal",
             ),
         )
@@ -215,12 +218,18 @@ class FoodScopeRepository(context: Context) {
         return json.encodeToString(
             BackupPayload(
                 schemaVersion = "1.0.0",
-                exportedAt = Instant.now().toString(),
+                exportedAt = utcNowIso(),
                 profile = profile,
                 history = history,
                 favourites = favourites,
             ),
         )
+    }
+
+    private fun utcNowIso(): String {
+        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
+        sdf.timeZone = TimeZone.getTimeZone("UTC")
+        return sdf.format(Date())
     }
 
     suspend fun importBackupJson(rawJson: String): Result<String> {

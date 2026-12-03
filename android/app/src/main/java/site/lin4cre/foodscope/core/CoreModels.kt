@@ -6,8 +6,8 @@ import kotlinx.serialization.Serializable
 data class MethodologyConfig(
     val methodologyId: String,
     val methodologyVersion: String,
-    val effectiveDate: String,
-    val title: String,
+    val publishedAt: String = "",
+    val title: String = "FoodScope Score Methodology",
     val weights: WeightsConfig,
     val nutrientModel: NutrientModelConfig,
     val novaProcessingPoints: Map<String, Int>,

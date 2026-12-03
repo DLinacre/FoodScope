@@ -87,7 +87,6 @@ fun ScanScreen(
     onOpenProductDetail: () -> Unit,
 ) {
     val context = LocalContext.current
-    val lifecycleOwner = LocalLifecycleOwner.current
     val searchResults by viewModel.searchResults.collectAsState()
     val searchStatus by viewModel.searchStatus.collectAsState()
     val ocrParsed by viewModel.ocrParsed.collectAsState()
