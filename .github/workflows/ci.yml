@@ -63,7 +63,7 @@ jobs:
 
       - name: Upload Playwright screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-screenshots
           path: playwright-report/screenshots/
@@ -109,7 +109,7 @@ jobs:
 
       - name: Upload Android Test & Lint Reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-reports
           path: |
@@ -118,7 +118,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload Android APK & AAB Artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-artifacts
           path: |
