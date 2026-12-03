@@ -101,7 +101,7 @@ jobs:
 
       - name: Run Android Unit Parity Tests & Lint
         working-directory: android
-        run: gradle testDebugUnitTest lintDebug --no-daemon
+        run: gradle testDebugUnitTest compileDebugAndroidTestKotlin lintDebug --no-daemon
 
       - name: Build Debug APK, Release APK & Release AAB
         working-directory: android

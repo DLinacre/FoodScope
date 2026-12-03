@@ -1,0 +1,50 @@
+name: Arena Branch Auto-PR & Auto-Merge
+
+on:
+  workflow_run:
+    workflows:
+      - "FoodScope CI"
+    types:
+      - completed
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-pr-and-merge:
+    name: Open/Update PR & Enable Auto-Merge on Passing Arena CI
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'arena/') &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create or update PR and enable GitHub Auto-Merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          git fetch origin main "$HEAD_BRANCH"
+          AHEAD_COUNT=$(git rev-list --count "origin/main..origin/$HEAD_BRANCH")
+          if [ "$AHEAD_COUNT" -eq 0 ]; then
+            echo "Branch $HEAD_BRANCH has no new commits ahead of main. Skipping."
+            exit 0
+          fi
+
+          EXISTING_PR=$(gh pr list --head "$HEAD_BRANCH" --base main --state open --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING_PR" ]; then
+            EXISTING_PR=$(gh pr create \
+              --base main \
+              --head "$HEAD_BRANCH" \
+              --title "chore: sync $HEAD_BRANCH into main" \
+              --body "Automated PR created after all required FoodScope CI checks passed on \`$HEAD_BRANCH\`." | grep -oE '[0-9]+$')
+          fi
+
+          echo "Enabling squash auto-merge on PR #$EXISTING_PR (merges only if branch protection checks pass)..."
+          gh pr merge "$EXISTING_PR" --auto --squash || echo "Auto-merge could not be enabled (verify Allow Auto-Merge is enabled in repository settings)."

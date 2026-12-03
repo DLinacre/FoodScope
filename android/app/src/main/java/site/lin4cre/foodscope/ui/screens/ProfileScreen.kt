@@ -1,5 +1,9 @@
 package site.lin4cre.foodscope.ui.screens
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -17,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -34,8 +39,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import kotlinx.coroutines.launch
+import site.lin4cre.foodscope.BuildConfig
+import site.lin4cre.foodscope.ui.AppUpdateUiState
 import site.lin4cre.foodscope.ui.MainViewModel
+import site.lin4cre.foodscope.ui.theme.AmberNotice
+import site.lin4cre.foodscope.ui.theme.EmeraldAccent
 import site.lin4cre.foodscope.ui.theme.RoseAlert
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -45,6 +55,7 @@ fun ProfileScreen(viewModel: MainViewModel) {
     val scope = rememberCoroutineScope()
     val profile by viewModel.profile.collectAsState()
     val lightTheme by viewModel.lightTheme.collectAsState()
+    val updateState by viewModel.updateState.collectAsState()
     val ukAllergens = viewModel.repo.datasets.methodology.ukAllergens
 
     var customTerms by remember(profile.excludedIngredients) {
@@ -254,6 +265,138 @@ fun ProfileScreen(viewModel: MainViewModel) {
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text("Clear All Local Data", color = RoseAlert)
+                }
+            }
+        }
+
+        // App Updates & Version
+        Card(
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        ) {
+            Column(
+                modifier = Modifier.padding(14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text("App Version & GitHub Releases Updater", fontWeight = FontWeight.Bold)
+                Text(
+                    text = "Installed: v${BuildConfig.VERSION_NAME} (build ${BuildConfig.VERSION_CODE}) · ${BuildConfig.APPLICATION_ID}",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                if (BuildConfig.APPLICATION_ID.endsWith(".debug")) {
+                    Text(
+                        text = "Debug test build installed. Installing a signed production release uses site.lin4cre.foodscope as a separate app — export JSON backup first to preserve history.",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AmberNotice,
+                    )
+                }
+
+                when (val u = updateState) {
+                    AppUpdateUiState.Idle, is AppUpdateUiState.UpToDate -> {
+                        if (u is AppUpdateUiState.UpToDate) {
+                            Text(
+                                text = "Up to date (v${u.versionName}).",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = EmeraldAccent,
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = { viewModel.checkForAppUpdates(manual = true) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text("Check for Updates")
+                        }
+                    }
+                    AppUpdateUiState.Checking -> {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        Text("Checking DLinacre/FoodScope GitHub Releases…", style = MaterialTheme.typography.bodySmall)
+                    }
+                    is AppUpdateUiState.Available -> {
+                        val sizeMb = String.format(java.util.Locale.US, "%.1f MB", u.info.apkSizeBytes / (1024.0 * 1024.0))
+                        Text(
+                            text = "Update available: ${u.info.releaseTitle} (${u.info.tagName} · $sizeMb)",
+                            fontWeight = FontWeight.SemiBold,
+                            color = EmeraldAccent,
+                        )
+                        Text(u.info.releaseNotes, style = MaterialTheme.typography.bodySmall)
+                        Button(
+                            onClick = { viewModel.downloadUpdate(u.info) },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text("Download & Verify Signed APK")
+                        }
+                    }
+                    is AppUpdateUiState.Downloading -> {
+                        LinearProgressIndicator(
+                            progress = { u.progress },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Text(
+                            text = "Downloading ${u.info.apkName} (${(u.progress * 100).toInt()}%)…",
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    is AppUpdateUiState.ReadyToInstall -> {
+                        Text(
+                            text = "Verified SHA-256 & signing certificate for ${u.info.tagName}.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = EmeraldAccent,
+                        )
+                        Text(
+                            text = "SHA-256: ${u.sha256.take(16)}…",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Button(
+                            onClick = {
+                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                                    !context.packageManager.canRequestPackageInstalls()
+                                ) {
+                                    val permIntent = Intent(
+                                        Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                        Uri.parse("package:${context.packageName}"),
+                                    )
+                                    context.startActivity(permIntent)
+                                    actionFeedback = "Enable 'Allow from this source', then tap Install Update again."
+                                } else {
+                                    val apkUri = FileProvider.getUriForFile(
+                                        context,
+                                        "${context.packageName}.fileprovider",
+                                        u.apkFile,
+                                    )
+                                    val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                                        setDataAndType(apkUri, "application/vnd.android.package-archive")
+                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                    }
+                                    context.startActivity(installIntent)
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text("Install Update (${u.info.tagName})")
+                        }
+                    }
+                    is AppUpdateUiState.Error -> {
+                        Text(u.message, style = MaterialTheme.typography.bodySmall, color = RoseAlert)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = {
+                                    if (u.lastInfo != null) viewModel.downloadUpdate(u.lastInfo)
+                                    else viewModel.checkForAppUpdates(manual = true)
+                                },
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text("Retry")
+                            }
+                            OutlinedButton(
+                                onClick = { viewModel.checkForAppUpdates(manual = true) },
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text("Re-check")
+                            }
+                        }
+                    }
                 }
             }
         }

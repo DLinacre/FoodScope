@@ -1,6 +1,6 @@
 {
   "name": "foodscope",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "LIN4CRE FoodScope — Evidence-based food scanner, ingredient intelligence, and scoring platform (Web + Native Android).",
   "repository": {

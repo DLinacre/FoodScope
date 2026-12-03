@@ -3,6 +3,7 @@ package site.lin4cre.foodscope.data
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -18,6 +19,8 @@ class ProfilePreferences(private val context: Context) {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
     private val profileKey = stringPreferencesKey("personal_food_profile_json")
     private val lightThemeKey = booleanPreferencesKey("light_theme_enabled")
+    private val lastUpdateCheckMsKey = longPreferencesKey("last_update_check_ms")
+    private val cachedUpdateJsonKey = stringPreferencesKey("cached_update_release_json")
 
     val profileFlow: Flow<PersonalFoodProfile> = context.dataStore.data.map { prefs ->
         val raw = prefs[profileKey]
@@ -33,6 +36,10 @@ class ProfilePreferences(private val context: Context) {
         prefs[lightThemeKey] ?: false
     }
 
+    val lastUpdateCheckMsFlow: Flow<Long> = context.dataStore.data.map { prefs ->
+        prefs[lastUpdateCheckMsKey] ?: 0L
+    }
+
     suspend fun getProfile(): PersonalFoodProfile = profileFlow.first()
 
     suspend fun saveProfile(profile: PersonalFoodProfile) {
@@ -46,6 +53,23 @@ class ProfilePreferences(private val context: Context) {
             prefs[lightThemeKey] = enabled
         }
     }
+
+    suspend fun getLastUpdateCheckMs(): Long = lastUpdateCheckMsFlow.first()
+
+    suspend fun setLastUpdateCheckMs(ts: Long) {
+        context.dataStore.edit { prefs ->
+            prefs[lastUpdateCheckMsKey] = ts
+        }
+    }
+
+    suspend fun saveCachedUpdateJson(raw: String?) {
+        context.dataStore.edit { prefs ->
+            if (raw == null) prefs.remove(cachedUpdateJsonKey)
+            else prefs[cachedUpdateJsonKey] = raw
+        }
+    }
+
+    suspend fun getCachedUpdateJson(): String? = context.dataStore.data.first()[cachedUpdateJsonKey]
 
     suspend fun resetAll() {
         context.dataStore.edit { it.clear() }

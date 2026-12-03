@@ -3,11 +3,15 @@ import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
+import { getSiteUrl } from '@/lib/site-config';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://foodscope-nine.vercel.app';
+const SITE_URL = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: './',
+  },
   title: {
     default: 'LIN4CRE FoodScope — Evidence-Based Food Scanner & Ingredient Intelligence',
     template: '%s | FoodScope',
@@ -29,6 +33,21 @@ export const metadata: Metadata = {
     description:
       'Transparent food intelligence powered by Open Food Facts, UK Food Standards Agency registers, and EFSA OpenFoodTox.',
     url: SITE_URL,
+    images: [
+      {
+        url: '/icon-512.png',
+        width: 512,
+        height: 512,
+        alt: 'LIN4CRE FoodScope emblem',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary',
+    title: 'LIN4CRE FoodScope — Evidence-Based Food Scanner',
+    description:
+      'Transparent food intelligence powered by Open Food Facts, UK Food Standards Agency registers, and EFSA OpenFoodTox.',
+    images: ['/icon-512.png'],
   },
 };
 

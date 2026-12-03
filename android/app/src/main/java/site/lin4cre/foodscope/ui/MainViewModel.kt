@@ -9,15 +9,33 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import site.lin4cre.foodscope.BuildConfig
 import site.lin4cre.foodscope.core.NormalizedProduct
 import site.lin4cre.foodscope.core.NutrimentValuesPer100g
 import site.lin4cre.foodscope.core.OcrParsedLabel
 import site.lin4cre.foodscope.core.PersonalFoodProfile
 import site.lin4cre.foodscope.core.ProductAnalysisReport
 import site.lin4cre.foodscope.core.ProfileCompatibilityResult
+import site.lin4cre.foodscope.data.AvailableUpdateInfo
 import site.lin4cre.foodscope.data.FoodScopeRepository
+import site.lin4cre.foodscope.data.GitHubUpdateChecker
 import site.lin4cre.foodscope.data.LookupOutcome
 import site.lin4cre.foodscope.data.OffSearchResult
+import site.lin4cre.foodscope.data.UpdateCheckResult
+import site.lin4cre.foodscope.data.UpdateDownloadResult
+import java.io.File
+
+sealed class AppUpdateUiState {
+    data object Idle : AppUpdateUiState()
+    data object Checking : AppUpdateUiState()
+    data class UpToDate(val versionName: String) : AppUpdateUiState()
+    data class Available(val info: AvailableUpdateInfo) : AppUpdateUiState()
+    data class Downloading(val info: AvailableUpdateInfo, val progress: Float) : AppUpdateUiState()
+    data class ReadyToInstall(val info: AvailableUpdateInfo, val apkFile: File, val sha256: String) : AppUpdateUiState()
+    data class Error(val message: String, val lastInfo: AvailableUpdateInfo? = null) : AppUpdateUiState()
+}
 
 sealed class ProductUiState {
     data object Idle : ProductUiState()
@@ -66,6 +84,71 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _statusBanner = MutableStateFlow<String?>(null)
     val statusBanner: StateFlow<String?> = _statusBanner.asStateFlow()
+
+    private val updateChecker = GitHubUpdateChecker(application)
+    private val updateJson = Json { ignoreUnknownKeys = true }
+
+    private val _updateState = MutableStateFlow<AppUpdateUiState>(AppUpdateUiState.Idle)
+    val updateState: StateFlow<AppUpdateUiState> = _updateState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val cachedRaw = repo.prefs.getCachedUpdateJson()
+            if (!cachedRaw.isNullOrBlank()) {
+                val cached = runCatching { updateJson.decodeFromString<AvailableUpdateInfo>(cachedRaw) }.getOrNull()
+                if (cached != null) {
+                    _updateState.value = AppUpdateUiState.Available(cached)
+                }
+            }
+            val now = System.currentTimeMillis()
+            val lastCheck = repo.prefs.getLastUpdateCheckMs()
+            val twelveHoursMs = 12 * 60 * 60 * 1000L
+            if (now - lastCheck >= twelveHoursMs) {
+                checkForAppUpdates(manual = false)
+            }
+        }
+    }
+
+    fun checkForAppUpdates(manual: Boolean = true) {
+        viewModelScope.launch {
+            if (manual) {
+                _updateState.value = AppUpdateUiState.Checking
+            }
+            repo.prefs.setLastUpdateCheckMs(System.currentTimeMillis())
+            when (val res = updateChecker.checkForUpdates()) {
+                is UpdateCheckResult.UpdateAvailable -> {
+                    repo.prefs.saveCachedUpdateJson(updateJson.encodeToString(res.update))
+                    _updateState.value = AppUpdateUiState.Available(res.update)
+                }
+                is UpdateCheckResult.UpToDate -> {
+                    repo.prefs.saveCachedUpdateJson(null)
+                    _updateState.value = AppUpdateUiState.UpToDate(res.currentVersion)
+                    if (manual) _statusBanner.value = "FoodScope v${BuildConfig.VERSION_NAME} is up to date."
+                }
+                is UpdateCheckResult.Error -> {
+                    if (manual) {
+                        _updateState.value = AppUpdateUiState.Error(res.message)
+                    }
+                }
+            }
+        }
+    }
+
+    fun downloadUpdate(info: AvailableUpdateInfo) {
+        viewModelScope.launch {
+            _updateState.value = AppUpdateUiState.Downloading(info, 0f)
+            when (val res = updateChecker.downloadAndVerifyUpdate(info) { progress ->
+                _updateState.value = AppUpdateUiState.Downloading(info, progress)
+            }) {
+                is UpdateDownloadResult.Verified -> {
+                    _updateState.value = AppUpdateUiState.ReadyToInstall(info, res.apkFile, res.sha256)
+                }
+                is UpdateDownloadResult.Failed -> {
+                    _updateState.value = AppUpdateUiState.Error(res.message, info)
+                }
+            }
+        }
+    }
 
     fun clearStatusBanner() {
         _statusBanner.value = null
